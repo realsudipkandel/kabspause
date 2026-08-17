@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meet Kabs — KabsPause</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      .look-option img { height: 72px; }
+      .hero {
+        height: 180px;
+        display: block;
+        margin: 0 auto 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app" data-testid="onboarding-app">
+      <section id="step-1" class="panel active">
+        <header class="brand-row">
+          <img class="brand-mark" src="icons/icon-48.png" alt="" />
+          <div>
+            <p class="eyebrow">KabsPause</p>
+            <h1 style="margin: 0; font-size: 1.35rem">A dusk companion</h1>
+          </div>
+        </header>
+        <img id="hero-dog" class="hero" src="assets/cat/sit.png" alt="" style="filter: brightness(0.22) contrast(1.45) saturate(0.15)" />
+        <h1>Meet Kabs</h1>
+        <p class="lead">A virtual companion who lives on websites you approve — never the whole web unless you say so.</p>
+        <button type="button" class="btn" id="start" data-testid="start">Continue</button>
+      </section>
+
+      <section id="step-2" class="panel">
+        <p class="eyebrow">Setup</p>
+        <h1>Name & look</h1>
+        <div class="stack">
+          <label class="field">Name
+            <input id="dog-name" maxlength="20" value="Kabs" data-testid="dog-name" />
+          </label>
+          <div>
+            <p class="muted">Look</p>
+            <div class="look-grid" id="dog-type-grid"></div>
+          </div>
+          <label class="field">Fun sounds
+            <select id="sound" data-testid="sound">
+              <option value="off">Off</option>
+              <option value="on" selected>On</option>
+            </select>
+          </label>
+          <label class="field">Size
+            <select id="size" data-testid="size">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+          <label class="field">Ask for attention every
+            <select id="popup-minutes" data-testid="popup-minutes">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+          </label>
+          <label class="field">Appear on page after
+            <select id="appear-delay" data-testid="appear-delay">
+              <option value="0">Immediately</option>
+              <option value="5" selected>5 seconds</option>
+              <option value="15">15 seconds</option>
+              <option value="30">30 seconds</option>
+            </select>
+          </label>
+          <label class="field">Max asks per day
+            <select id="freq" data-testid="freq">
+              <option value="rare">Few</option>
+              <option value="default" selected>Some</option>
+              <option value="often">More</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn" id="to-sites" data-testid="to-sites" style="margin-top: 12px">Continue</button>
+      </section>
+
+      <section id="step-3" class="panel">
+        <p class="eyebrow">Where they appear</p>
+        <h1>Pages you choose</h1>
+        <p class="lead">KabsPause only runs on sites you approve. It does not read page content.</p>
+        <div class="stack">
+          <button type="button" class="chip" data-scope="selected" aria-pressed="true">Websites I choose</button>
+          <button type="button" class="chip" data-scope="all" aria-pressed="false">All websites</button>
+        </div>
+        <label class="field" style="margin-top: 12px" id="domain-field">First website
+          <input id="domain" placeholder="youtube.com" data-testid="domain" value="youtube.com" />
+        </label>
+        <button type="button" class="btn teal" id="finish" data-testid="finish" style="margin-top: 12px">Let them in</button>
+        <p class="muted" id="error" role="alert"></p>
+      </section>
+
+      <section id="step-done" class="panel">
+        <h1 id="done-title">Ready</h1>
+        <p class="lead" id="done-lead">Open an approved website. Your companion walks in along the bottom.</p>
+        <p class="muted">Use the toolbar icon to rename, change look, timing, or sound anytime.</p>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="onboarding.js"></script>
+  </body>
+</html>
