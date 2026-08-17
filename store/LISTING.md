@@ -12,7 +12,7 @@ Create a **new item**. Archive leftover companion listings first so this is the 
 | Category | Just for Fun |
 | Visibility | Public |
 | Homepage | https://github.com/realsudipkandel/kabspause |
-| Support | https://github.com/realsudipkandel/kabspause/issues |
+| Support | https://github.com/realsudipkandel/kabspause |
 
 ## Short description (manifest / summary, max 132 characters)
 
