@@ -17,4 +17,4 @@ cd scripts/cws-assets
 node fresh-publish-kabspause.js
 ```
 
-Privacy URL: `https://raw.githubusercontent.com/realsudipkandel/kabspause/main/store/PRIVACY_POLICY.md`
+Privacy URL: `https://realsudipkandel.github.io/kabspause/privacy.html`

@@ -2,22 +2,32 @@
 
 **Last updated:** 17 August 2026
 
-KabsPause places a local companion overlay on websites you approve.
+KabsPause is a virtual companion overlay. It runs in Chrome on your device.
 
-## Data stored locally
-- Preferences (sound, size, attention frequency, visibility, pause)
+## What is stored on this device
 - Companion name, look, personality, mood, and found-object collection
-- Approved site origins (if you choose specific sites)
-- Light daily counters (attention requests, engaged browsing minutes for the optional break reminder)
+- Settings (sound, size, attention frequency, visibility, pause)
+- Approved website origins, so the overlay knows where it may appear
+- Light daily counters: attention requests and engaged minutes used only for the optional walk reminder
 
-## Not collected
-- Page text, forms, passwords, searches, messages, or video titles
-- Full browsing history
-- Accounts or identity
-- Remote analytics
+None of this leaves your device. KabsPause does not operate a server for companion or browsing data.
 
-## Network
-No browsing or companion data is sent to a remote server. Optional sound samples are packaged with the extension and loaded locally only.
+## What is not collected
+- Page text, forms, passwords, searches, messages, video titles, or other website content
+- A history of every site you visit
+- Accounts, identity, payment, health, or location data
+- Remote analytics or advertising identifiers
+
+## Permissions
+Host access is requested only when you approve a site (or choose all sites). That access is used to draw the companion overlay. It is not used to read or transmit page content.
+
+Sound files are packaged with the extension and load from the local package only.
+
+## Sharing
+KabsPause does not sell, share, or transfer user data to third parties.
+
+## Changes
+If data handling changes, this policy will be updated and the in-product notice will be updated before the change takes effect.
 
 ## Contact
-https://github.com/realsudipkandel/kabspause
+https://github.com/realsudipkandel/kabspause/issues

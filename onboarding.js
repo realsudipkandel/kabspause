@@ -3,7 +3,7 @@
 const draft = {
   dogName: 'Kabs',
   dogType: DOG_BLACK_CAT,
-  sound: true,
+  sound: false,
   size: SIZE_MEDIUM,
   popupMinutes: 30,
   appearDelaySeconds: 5,

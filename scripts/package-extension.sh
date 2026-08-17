@@ -46,8 +46,8 @@ zip -r "${OUT_ZIP}" . \
   -x "DESIGN.md" \
   -x "README.md" \
   -x "PRIVACY.md" \
+  -x "docs/*" \
   -x "icons/*source*" \
-  -x "icons/paw-pause-icon-source.png" \
   -x "assets/sounds/meow/*.md" \
   -x "assets/sounds/meow/manifest.json" \
   -x "assets/sounds/meow/ids.json" \

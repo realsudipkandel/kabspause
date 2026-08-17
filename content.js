@@ -2157,15 +2157,6 @@ function boot() {
   }
   window.__kabsPauseCompanionInstance = CONTENT_INSTANCE_ID;
   window.__kabsPauseCompanionLoaded = true;
-  try {
-    delete window.__pawPauseCompanionInstance;
-    delete window.__pawPauseCompanionLoaded;
-    delete window.__barkBreakPetInstance;
-    delete window.__barkBreakPetLoaded;
-  } catch (_error) {
-    window.__pawPauseCompanionInstance = undefined;
-    window.__barkBreakPetInstance = undefined;
-  }
   if (isRestrictedUrl(location.href)) {
     return;
   }
@@ -2173,13 +2164,6 @@ function boot() {
     const existingHost = document.getElementById(HOST_ID);
     if (existingHost) {
       existingHost.remove();
-    }
-    const legacyHosts = ['pawpause-companion-root', 'barkbreak-dog-root'];
-    for (let index = 0; index < legacyHosts.length; index += 1) {
-      const legacyHost = document.getElementById(legacyHosts[index]);
-      if (legacyHost) {
-        legacyHost.remove();
-      }
     }
   } catch (error) {
     // Ignore DOM race during takeover.

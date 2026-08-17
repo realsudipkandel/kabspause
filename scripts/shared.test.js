@@ -97,7 +97,7 @@ assert.strictEqual(bb.canOfferBreak(state, now), true);
 const defaults = bb.createDefaultSettings();
 assert.strictEqual(defaults.dogName, 'Kabs');
 assert.strictEqual(defaults.dogType, bb.DOG_BLACK_CAT);
-assert.strictEqual(defaults.sound, true);
+assert.strictEqual(defaults.sound, false);
 assert.strictEqual(defaults.popupMinutes, 30);
 assert.strictEqual(defaults.appearDelaySeconds, 5);
 
@@ -265,25 +265,14 @@ assert.strictEqual(bb.isExtensionContextInvalidationError(null), false);
 
 assert.strictEqual(bb.BRAND_NAME, 'KabsPause');
 assert.strictEqual(bb.STORAGE_KEY, 'kabspause.state');
-assert.strictEqual(bb.LEGACY_STORAGE_KEY, 'pawpause.state');
 assert.strictEqual(bb.CONTENT_SCRIPT_ID, 'kabspause.companion');
 assert.strictEqual(bb.ALARM_BREAK, 'kabspause.walkReturn');
+assert.strictEqual(bb.createDefaultSettings().sound, false);
 
 const currentRecord = bb.pickStoredStateRecord({ 'kabspause.state': { schemaVersion: 4 } });
-assert.strictEqual(currentRecord.migrated, false);
 assert.strictEqual(currentRecord.value.schemaVersion, 4);
 
-const legacyPaw = bb.pickStoredStateRecord({ 'pawpause.state': { settings: { dogName: 'Pip' } } });
-assert.strictEqual(legacyPaw.migrated, true);
-assert.strictEqual(legacyPaw.key, 'kabspause.state');
-assert.strictEqual(legacyPaw.value.settings.dogName, 'Pip');
-
-const legacyBark = bb.pickStoredStateRecord({ 'barkbreak.state': { settings: { dogName: 'Scout' } } });
-assert.strictEqual(legacyBark.migrated, true);
-assert.strictEqual(legacyBark.value.settings.dogName, 'Scout');
-
 const emptyRecord = bb.pickStoredStateRecord({});
-assert.strictEqual(emptyRecord.migrated, false);
 assert.strictEqual(emptyRecord.value, undefined);
 
 console.log('kabspause shared.test.js: all assertions passed');

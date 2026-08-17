@@ -36,13 +36,13 @@ assert.ok(popup.includes('look-grid'));
 const onboarding = read('onboarding.html');
 assert.ok(onboarding.includes('KabsPause'));
 assert.ok(onboarding.includes('A dusk companion'));
+assert.ok(onboarding.includes('does not read page content'));
+assert.ok(onboarding.includes('On this device'));
 
 const content = read('content.js');
 assert.ok(content.includes("const HOST_ID = 'kabspause-companion-root'"));
 assert.ok(content.includes('data-testid="kabspause-companion"'));
-assert.ok(!content.includes('data-testid="pawpause-companion"'));
 assert.ok(content.includes('__kabsPauseCompanionInstance'));
-assert.ok(!content.includes('#0f766e'));
 assert.ok(content.includes('#3b1d4a'));
 assert.ok(content.includes('#fb7c3a'));
 
@@ -51,6 +51,30 @@ assert.ok(shared.includes("const BRAND_NAME = 'KabsPause'"));
 assert.ok(shared.includes("const STORAGE_KEY = 'kabspause.state'"));
 assert.ok(shared.includes("const CONTENT_SCRIPT_ID = 'kabspause.companion'"));
 assert.ok(shared.includes('function pickStoredStateRecord'));
+assert.ok(shared.includes('sound: false'));
+
+const shippedFiles = [
+  'manifest.json',
+  'shared.js',
+  'content.js',
+  'service-worker.js',
+  'popup.html',
+  'popup.js',
+  'onboarding.html',
+  'onboarding.js',
+  'theme.css',
+  'excitement.js',
+  'sounds.js',
+  'meow-samples.js',
+];
+const forbiddenBrand = /pawpause|paw-pause|Paw Pause|barkbreak|Bark Break|__pawPause|__barkBreak/i;
+shippedFiles.forEach(function assertNoFormerBrand(relativePath) {
+  const source = read(relativePath);
+  assert.ok(
+    !forbiddenBrand.test(source),
+    `${relativePath} still mentions a former companion product`,
+  );
+});
 
 const iconSource = read('scripts/generate-icons.js');
 assert.ok(iconSource.includes('drawCatHead'));

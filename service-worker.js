@@ -3,14 +3,9 @@
 importScripts('shared.js', 'excitement.js');
 
 async function readState() {
-  const result = await chrome.storage.local.get([STORAGE_KEY].concat(LEGACY_STORAGE_KEYS));
+  const result = await chrome.storage.local.get([STORAGE_KEY]);
   const picked = pickStoredStateRecord(result);
-  const state = validateState(picked.value, Date.now());
-  if (picked.migrated) {
-    await chrome.storage.local.set({ [STORAGE_KEY]: state });
-    await chrome.storage.local.remove(LEGACY_STORAGE_KEYS.slice());
-  }
-  return state;
+  return validateState(picked.value, Date.now());
 }
 
 async function writeState(state) {
@@ -22,7 +17,7 @@ async function writeState(state) {
 async function registerAllScripts(state) {
   try {
     await chrome.scripting.unregisterContentScripts({
-      ids: [CONTENT_SCRIPT_ID].concat(LEGACY_CONTENT_SCRIPT_IDS),
+      ids: [CONTENT_SCRIPT_ID],
     }).catch(
       function ignore() {
         return undefined;
@@ -340,9 +335,6 @@ async function bootInstall(details) {
 
 async function bootStartup() {
   const state = await readState();
-  await chrome.alarms.clear(LEGACY_ALARM_BREAK).catch(function ignoreLegacyAlarm() {
-    return undefined;
-  });
   await registerAllScripts(state);
 }
 

@@ -3,13 +3,8 @@
 const SCHEMA_VERSION = 4;
 const BRAND_NAME = 'KabsPause';
 const STORAGE_KEY = 'kabspause.state';
-const LEGACY_STORAGE_KEY = 'pawpause.state';
-const LEGACY_STORAGE_KEYS = Object.freeze(['pawpause.state', 'barkbreak.state']);
 const CONTENT_SCRIPT_ID = 'kabspause.companion';
-const LEGACY_CONTENT_SCRIPT_ID = 'pawpause.companion';
-const LEGACY_CONTENT_SCRIPT_IDS = Object.freeze(['pawpause.companion', 'barkbreak.dog']);
 const ALARM_BREAK = 'kabspause.walkReturn';
-const LEGACY_ALARM_BREAK = 'pawpause.walkReturn';
 
 const SIZE_SMALL = 'small';
 const SIZE_MEDIUM = 'medium';
@@ -272,7 +267,7 @@ function createDefaultSettings() {
     dogName: DEFAULT_DOG_NAME,
     dogType: DOG_BLACK_CAT,
     personality: 'goofy',
-    sound: true,
+    sound: false,
     size: SIZE_MEDIUM,
     attentionFrequency: FREQ_DEFAULT,
     popupMinutes: 30,
@@ -805,31 +800,17 @@ function formatMs(ms) {
 
 function pickStoredStateRecord(storageMap) {
   if (!storageMap || typeof storageMap !== 'object') {
-    return { key: STORAGE_KEY, value: undefined, migrated: false };
+    return { key: STORAGE_KEY, value: undefined };
   }
-  if (storageMap[STORAGE_KEY] != null) {
-    return { key: STORAGE_KEY, value: storageMap[STORAGE_KEY], migrated: false };
-  }
-  for (let index = 0; index < LEGACY_STORAGE_KEYS.length; index += 1) {
-    const legacyKey = LEGACY_STORAGE_KEYS[index];
-    if (storageMap[legacyKey] != null) {
-      return { key: STORAGE_KEY, value: storageMap[legacyKey], migrated: true };
-    }
-  }
-  return { key: STORAGE_KEY, value: undefined, migrated: false };
+  return { key: STORAGE_KEY, value: storageMap[STORAGE_KEY] };
 }
 
 const api = {
   SCHEMA_VERSION,
   BRAND_NAME,
   STORAGE_KEY,
-  LEGACY_STORAGE_KEY,
-  LEGACY_STORAGE_KEYS,
   CONTENT_SCRIPT_ID,
-  LEGACY_CONTENT_SCRIPT_ID,
-  LEGACY_CONTENT_SCRIPT_IDS,
   ALARM_BREAK,
-  LEGACY_ALARM_BREAK,
   SIZE_SMALL,
   SIZE_MEDIUM,
   SIZE_LARGE,
